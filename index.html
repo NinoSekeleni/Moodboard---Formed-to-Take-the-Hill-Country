@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formed to Take the Hill Country — Cover Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@200;300;400;500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Archivo:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f3ec; --ink:#1d1c1a; --panel:#fffdf8; --accent:#a8853c;
+    --line:#ded7c9; --muted:#6b665c; --shadow:rgba(30,26,20,.10);
+    --display:'Cormorant Garamond',serif; --body:'Inter',sans-serif;
+    --radius:0px; --grain:0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;
+       transition:background .9s ease,color .9s ease}
+  img{display:block}
+  ::selection{background:var(--accent);color:#fff}
+
+  /* generative artifact layer, behind all content */
+  #art{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0;transition:opacity 1.4s ease}
+  #art.on{opacity:1}
+  #intro,#home,#themeView,footer{position:relative;z-index:2}
+
+  /* grain overlay, strength varies per theme */
+  #grain{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:var(--grain);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;transition:opacity .9s ease}
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 34px}
+  .fade{animation:fade .85s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- cinematic opening ---------- */
+  #intro{height:100vh;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px;position:relative}
+  #intro .kicker{letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;font-size:10.5px;color:var(--accent);opacity:0;animation:fade 1s ease .2s both}
+  #intro h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,7.4vw,86px);line-height:1.04;margin-top:30px;opacity:0;animation:fade 1.3s ease .6s both}
+  #intro .sub{font-family:var(--display);font-style:italic;font-size:clamp(17px,2.2vw,23px);color:var(--muted);margin-top:22px;opacity:0;animation:fade 1.2s ease 1.1s both}
+  #intro .quote{max-width:600px;font-family:var(--display);font-size:19px;font-style:italic;color:var(--muted);margin-top:52px;opacity:0;animation:fade 1.2s ease 1.6s both}
+  #intro .who{font-size:11px;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:var(--muted);margin-top:20px;opacity:0;animation:fade 1.2s ease 1.9s both}
+  .scrollcue{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);opacity:0;animation:fade 1s ease 2.3s both;
+    display:flex;flex-direction:column;align-items:center;cursor:pointer}
+  .scrollcue span{display:block;font-size:10px;letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .scrollcue i{display:block;width:1px;height:46px;background:linear-gradient(var(--accent),transparent);animation:drop 2.4s ease-in-out infinite}
+  @keyframes drop{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* ---------- landing ---------- */
+  #home .lead{max-width:660px;margin:0 auto;text-align:center;padding:96px 0 10px}
+  #home .lead .eyebrow{letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;font-size:10.5px;color:var(--accent)}
+  #home .lead h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,40px);margin-top:18px;line-height:1.15}
+  #home .lead p{font-size:15px;color:var(--muted);margin-top:20px}
+  .cards{padding:56px 0 110px;display:grid;grid-template-columns:repeat(2,1fr);gap:30px}
+  .card{cursor:pointer;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .5s ease,box-shadow .5s ease}
+  .card:hover{transform:translateY(-5px);box-shadow:0 22px 46px var(--shadow)}
+  .card-imgs{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;height:296px;gap:2px;background:var(--line)}
+  .card-imgs img{width:100%;height:100%;object-fit:cover;filter:saturate(.94);transition:transform .8s ease}
+  .card-imgs img:first-child{grid-row:span 2}
+  .card:hover .card-imgs img{transform:scale(1.05)}
+  .card-body{padding:24px 26px 28px}
+  .card-num{letter-spacing:.28em;text-transform:uppercase;font-size:10px;color:var(--accent)}
+  .card h3{font-family:var(--display);font-weight:500;font-size:31px;line-height:1.14;margin-top:8px}
+  .card .tag{font-family:var(--display);font-style:italic;font-size:16.5px;color:var(--muted);margin-top:4px}
+  .card-sw{display:flex;gap:5px;margin-top:18px}
+  .card-sw i{width:28px;height:8px;display:block}
+  .card-type{font-family:var(--display);font-size:13px;color:var(--muted);margin-top:14px;font-style:italic}
+  .card-foot{margin-top:20px;display:flex;justify-content:space-between;align-items:center}
+  .card-cta{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .card-meta{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- theme view ---------- */
+  #themeView{display:none;padding:44px 0 40px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .back,.ghost{background:none;border:none;font-family:var(--body);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:8px 0}
+  .back:hover,.ghost:hover{color:var(--accent)}
+  .ghost{border:1px solid var(--line);padding:9px 16px}
+  .t-head{margin-top:56px;max-width:840px}
+  .t-num{letter-spacing:.3em;text-transform:uppercase;font-size:10.5px;color:var(--accent)}
+  .t-name{font-family:var(--display);font-weight:400;font-size:clamp(34px,5.6vw,60px);line-height:1.05;margin-top:12px}
+  .t-tag{font-family:var(--display);font-style:italic;font-size:20px;color:var(--muted);margin-top:10px}
+  .t-rationale{max-width:730px;font-size:15.5px;margin-top:30px;color:var(--ink);opacity:.86}
+  .t-rationale p+p{margin-top:14px}
+
+  .sec-label{letter-spacing:.26em;text-transform:uppercase;font-size:10px;color:var(--muted);margin-top:66px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:196px;gap:16px;margin-top:26px;grid-auto-flow:dense}
+  .grid figure{position:relative;overflow:hidden;background:var(--line);cursor:zoom-in;border-radius:var(--radius)}
+  .grid figure img{width:100%;height:100%;object-fit:cover;filter:saturate(.93);transition:transform .8s ease}
+  .grid figure:hover img{transform:scale(1.04)}
+  .grid figure.w2{grid-column:span 2}
+  .grid figure.h2{grid-row:span 2}
+  .grid figcaption{position:absolute;inset:auto 0 0 0;padding:34px 14px 12px;font-size:11.5px;color:#fdfaf3;
+    background:linear-gradient(to top,rgba(14,12,10,.86),rgba(14,12,10,0));opacity:0;transition:opacity .4s}
+  .grid figure:hover figcaption{opacity:1}
+  .star{position:absolute;top:9px;right:9px;width:30px;height:30px;border:none;border-radius:50%;cursor:pointer;
+    background:rgba(14,12,10,.44);color:#fff;font-size:14px;line-height:30px;text-align:center;opacity:0;transition:opacity .3s,background .3s;backdrop-filter:blur(3px)}
+  .grid figure:hover .star,.star.on{opacity:1}
+  .star.on{background:var(--accent);color:#fff}
+
+  .palette{display:flex;gap:12px;margin-top:26px;align-items:flex-end}
+  .swatch{flex:1;height:72px;position:relative;border:1px solid rgba(0,0,0,.08);border-radius:var(--radius)}
+  .swatch span{position:absolute;left:0;right:0;top:100%;padding-top:9px;font-size:9.5px;letter-spacing:.08em;color:var(--muted);text-align:center;line-height:1.5}
+
+  .palette-note{max-width:730px;font-size:14.5px;color:var(--muted);margin-top:34px;font-family:var(--display);font-style:italic;line-height:1.6}
+
+  /* type specimen */
+  .spec{margin-top:26px;border:1px solid var(--line);background:var(--panel);padding:38px 40px 40px;border-radius:var(--radius)}
+  .spec-faces{display:flex;gap:34px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .spec-face .role{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .spec-face .fname{font-size:23px;margin-top:7px;line-height:1.2}
+  .spec-title{margin-top:32px}
+  .spec-title .t{line-height:1.06;word-break:break-word}
+  .spec-title .s{margin-top:16px;font-style:italic;opacity:.72;font-size:clamp(17px,2.2vw,23px)}
+  .spec-title .a{margin-top:22px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.62}
+  .spec-scale{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid var(--line);align-items:baseline}
+  .spec-scale div{opacity:.8}
+  .spec-note{max-width:660px;font-size:14.5px;color:var(--muted);margin-top:26px;line-height:1.7}
+  .spec-usage{font-size:11.5px;letter-spacing:.06em;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+
+  .render-note{max-width:730px;font-size:15px;color:var(--muted);margin-top:24px;font-style:italic;font-family:var(--display)}
+  .renders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:24px}
+  .renders figure{cursor:zoom-in;overflow:hidden;position:relative;box-shadow:0 14px 36px var(--shadow);transition:transform .5s ease}
+  .renders figure:hover{transform:translateY(-4px)}
+  .renders img{width:100%;height:auto}
+
+  /* feedback */
+  .fb{margin-top:30px;border:1px solid var(--line);padding:26px 26px 28px;background:var(--panel);border-radius:var(--radius)}
+  .fb h4{font-family:var(--display);font-size:21px;font-weight:500}
+  .fb p.hint{font-size:13px;color:var(--muted);margin-top:7px}
+  .fb textarea{width:100%;margin-top:16px;min-height:104px;padding:15px;border:1px solid var(--line);background:var(--bg);
+    color:var(--ink);font-family:var(--body);font-size:14.5px;font-weight:300;line-height:1.6;resize:vertical;border-radius:var(--radius)}
+  .fb textarea:focus{outline:none;border-color:var(--accent)}
+  .fb-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:16px;flex-wrap:wrap}
+  .fb-count{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .btn{background:var(--accent);border:none;color:#fff;font-family:var(--body);font-size:10.5px;letter-spacing:.2em;
+    text-transform:uppercase;padding:12px 22px;cursor:pointer;transition:opacity .3s;border-radius:var(--radius)}
+  .btn:hover{opacity:.86}
+
+  .nav-themes{display:flex;justify-content:space-between;gap:16px;margin-top:80px;padding-top:30px;border-top:1px solid var(--line)}
+  .nav-themes button{background:none;border:none;font-family:var(--display);font-size:20px;color:var(--muted);cursor:pointer;text-align:left;transition:color .3s}
+  .nav-themes button:hover{color:var(--accent)}
+
+  /* lightbox */
+  #lb{display:none;position:fixed;inset:0;background:rgba(12,11,9,.96);z-index:60;padding:38px;overflow:auto}
+  #lb.open{display:grid;grid-template-columns:1fr 320px;gap:38px;align-items:center}
+  #lb .lb-stage{display:flex;align-items:center;justify-content:center}
+  #lb img{max-width:100%;max-height:86vh;object-fit:contain;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .lb-panel{color:#f2ede2;align-self:center}
+  .lb-panel h4{font-family:var(--display);font-size:27px;font-weight:400;line-height:1.22}
+  .lb-panel p{font-size:14px;color:#b3aca0;margin-top:16px;line-height:1.68}
+  .lb-tones{margin-top:30px}
+  .lbl{letter-spacing:.26em;text-transform:uppercase;font-size:9.5px;color:#8b8477;margin-bottom:13px}
+  .tone{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+  .tone i{width:36px;height:36px;display:block;border:1px solid rgba(255,255,255,.14)}
+  .tone code{font-size:11.5px;color:#cfc8ba;letter-spacing:.07em}
+  .lb-close{position:fixed;top:24px;right:28px;background:none;border:none;color:#f2ede2;font-size:32px;cursor:pointer;line-height:1;z-index:2}
+  .lb-actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+  .lb-actions button{background:none;border:1px solid rgba(255,255,255,.22);color:#f2ede2;font-family:var(--body);
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:10px 15px;cursor:pointer;transition:.3s}
+  .lb-actions button:hover{border-color:var(--accent);color:var(--accent)}
+  .lb-actions button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* summary modal */
+  #sum{display:none;position:fixed;inset:0;background:rgba(12,11,9,.9);z-index:70;padding:38px;overflow:auto}
+  #sum.open{display:flex;align-items:center;justify-content:center}
+  .sum-card{background:#fffdf8;color:#1d1c1a;max-width:660px;width:100%;padding:40px}
+  .sum-card h3{font-family:var(--display);font-size:29px;font-weight:500}
+  .sum-card p.hint{font-size:13.5px;color:#6b665c;margin-top:8px}
+  .sum-card pre{margin-top:22px;background:#f4efe4;border:1px solid #ded7c9;padding:20px;font-family:var(--body);
+    font-size:13px;line-height:1.75;white-space:pre-wrap;max-height:44vh;overflow:auto;font-weight:300}
+  .sum-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .sum-actions .btn.alt{background:none;border:1px solid #ded7c9;color:#6b665c}
+
+  footer{border-top:1px solid var(--line);padding:70px 0 88px;text-align:center;margin-top:60px}
+  footer .q{font-family:var(--display);font-size:21px;font-style:italic;color:var(--muted);max-width:580px;margin:0 auto}
+  .credits{font-size:11.5px;color:var(--muted);margin-top:32px}
+  .sig{margin-top:22px;letter-spacing:.28em;text-transform:uppercase;font-size:11px}
+
+  @media(max-width:900px){
+    .cards{grid-template-columns:1fr}
+    .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:158px}
+    #lb.open{grid-template-columns:1fr;align-items:start}
+    #lb img{max-height:58vh}
+    .palette{flex-wrap:wrap}
+    .swatch{flex:1 1 30%}
+  }
+</style>
+</head>
+<body>
+<canvas id="art"></canvas>
+<div id="grain"></div>
+
+<!-- ============ CINEMATIC OPENING ============ -->
+<section id="intro">
+  <div class="kicker">Cover design &middot; Creative directions &middot; Round one</div>
+  <h1>Formed to Take<br>the Hill Country</h1>
+  <div class="sub">Called to the Impossible &mdash; Lwazi Loyiso Qhama Dekeda</div>
+  <p class="quote">&ldquo;You are not designing a jacket for an argument;<br>you are designing a home for an inheritance.&rdquo;</p>
+  <div class="who">From the brief</div>
+  <div class="scrollcue" onclick="document.getElementById('home').scrollIntoView()"><span>Four directions</span><i></i></div>
+</section>
+
+<!-- ============ LANDING ============ -->
+<div id="home">
+  <div class="wrap">
+    <div class="lead reveal">
+      <div class="eyebrow">Before any design is fixed</div>
+      <h2>Four ways of seeing the book</h2>
+      <p>Each direction below is a world, not a layout &mdash; a way of holding the inheritance, the long walk, the fire and the line of names. Step into one to see its imagery, the tones it yields, and where the cover could go. Mark what moves you as you go; you can send me your notes at the end.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</div>
+
+<!-- ============ THEME VIEW ============ -->
+<div id="themeView">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="back" onclick="goHome()">&larr; All directions</button>
+      <button class="ghost" onclick="openSummary()">My notes</button>
+    </div>
+
+    <div class="t-head">
+      <div class="t-num" id="tNum"></div>
+      <div class="t-name" id="tName"></div>
+      <div class="t-tag" id="tTag"></div>
+    </div>
+    <div class="t-rationale" id="tRationale"></div>
+
+    <div class="sec-label">The imagery</div>
+    <div class="grid" id="tGrid"></div>
+
+    <div class="sec-label">Tones drawn from this imagery</div>
+    <div class="palette" id="tPalette"></div>
+    <p class="palette-note" id="tPaletteNote"></p>
+
+    <div class="sec-label">Typography</div>
+    <div class="spec" id="tSpec"></div>
+
+    <div class="sec-label">Where this direction could go</div>
+    <div class="render-note" id="tRenderNote"></div>
+    <div class="renders" id="tRenders"></div>
+
+    <div class="sec-label">Your reaction</div>
+    <div class="fb">
+      <h4 id="fbTitle">Notes on this direction</h4>
+      <p class="hint">Star any image that lands, and write whatever comes to mind &mdash; instinct is more useful to me than a considered verdict. Saved on this device as you type.</p>
+      <textarea id="fbText" placeholder="What works, what doesn't, what it reminds you of..." oninput="saveNote()"></textarea>
+      <div class="fb-row">
+        <div class="fb-count" id="fbCount"></div>
+        <button class="btn" onclick="openSummary()">Review &amp; send my notes</button>
+      </div>
+    </div>
+
+    <div class="nav-themes">
+      <button id="prevBtn"></button>
+      <button id="nextBtn" style="text-align:right"></button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="q">&ldquo;I would rather be surprised by something true than comforted by something expected.&rdquo;</p>
+    <p class="credits">Reference imagery and concept explorations for discussion only. Final cover artwork to be original.</p>
+    <div class="sig">Nino Sekeleni &mdash; July 2026</div>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div id="lb">
+  <button class="lb-close" onclick="closeLb()">&times;</button>
+  <div class="lb-stage"><img id="lbImg" src="" alt=""></div>
+  <div class="lb-panel">
+    <h4 id="lbTitle"></h4>
+    <p id="lbDesc"></p>
+    <div class="lb-tones">
+      <div class="lbl">Tones in this image</div>
+      <div id="lbTones"></div>
+    </div>
+    <div class="lb-actions">
+      <button onclick="stepLb(-1)">&larr; Prev</button>
+      <button onclick="stepLb(1)">Next &rarr;</button>
+      <button id="lbStar" onclick="toggleStarFromLb()">&#9733; Star</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SUMMARY ============ -->
+<div id="sum">
+  <div class="sum-card">
+    <h3>Your notes</h3>
+    <p class="hint">Copy this and send it to me however suits you &mdash; email, WhatsApp, or bring it to the call.</p>
+    <pre id="sumText"></pre>
+    <div class="sum-actions">
+      <button class="btn" onclick="copySummary()" id="copyBtn">Copy to clipboard</button>
+      <button class="btn alt" onclick="closeSummary()">Close</button>
+      <button class="btn alt" onclick="clearNotes()">Clear all notes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var A = 'moodboard-assets/';
+
+/* Per-theme visual worlds */
+var SKINS = {
+ grain:{bg:'#f2ece2',ink:'#2b2621',panel:'#faf6ee',accent:'#8a7550',line:'#ded4c2',muted:'#6f6558',
+        shadow:'rgba(60,48,32,.13)',display:"'Spectral',serif",body:"'Inter',sans-serif",radius:'0px',grain:'.055'},
+ dusk:{bg:'#221b14',ink:'#ece4d6',panel:'#2c241a',accent:'#c9a86a',line:'#43382a',muted:'#a4967f',
+        shadow:'rgba(0,0,0,.42)',display:"'Cormorant Garamond',serif",body:"'Inter',sans-serif",radius:'2px',grain:'.045'},
+ fire:{bg:'#100d0c',ink:'#ece6dc',panel:'#1a1514',accent:'#c2542f',line:'#332826',muted:'#9c9086',
+        shadow:'rgba(0,0,0,.55)',display:"'Cormorant Garamond',serif",body:"'Inter',sans-serif",radius:'0px',grain:'.03'},
+ line:{bg:'#f4efe4',ink:'#23232c',panel:'#fffdf8',accent:'#a8853c',line:'#d8d0be',muted:'#6d6a62',
+        shadow:'rgba(35,35,44,.11)',display:"'Cormorant Garamond',serif",body:"'Archivo',sans-serif",radius:'0px',grain:'.03'}
+};
+var HOME_SKIN = {bg:'#f7f3ec',ink:'#1d1c1a',panel:'#fffdf8',accent:'#a8853c',line:'#ded7c9',muted:'#6b665c',
+  shadow:'rgba(30,26,20,.10)',display:"'Cormorant Garamond',serif",body:"'Inter',sans-serif",radius:'0px',grain:'.028'};
+
+function applySkin(s){
+  var r=document.documentElement.style;
+  r.setProperty('--bg',s.bg); r.setProperty('--ink',s.ink); r.setProperty('--panel',s.panel);
+  r.setProperty('--accent',s.accent); r.setProperty('--line',s.line); r.setProperty('--muted',s.muted);
+  r.setProperty('--shadow',s.shadow); r.setProperty('--display',s.display); r.setProperty('--body',s.body);
+  r.setProperty('--radius',s.radius); r.setProperty('--grain',s.grain);
+}
+
+var THEMES = [
+{
+ id:'grain', num:'Direction 01', name:'The Grain of Generations',
+ tag:'Rings, roots and record — a life read in cross-section',
+ rationale:[
+  "A tree ring is a record no one set out to keep. It simply forms, year on year, and when the wood is finally cut open the whole life is legible at once: the dry seasons, the good years, the exact place the trunk turned toward the light. That is what this book does with four generations — it cuts across the family and lets the reader read the rings.",
+  "The register here is archival and hand-made: ink prints, letterpress bite, pressed paper, the raised grain of old wood. It is the quietest of the four directions and the most literary. Its palette is bone, ash and dark bark — cover stock you want to touch. The risk worth naming is that it reads as memoir rather than teaching, so the title would need to carry the weight of Scripture on its own."
+ ],
+ imgs:[
+  {f:'g1-trees-lungs.jpg', cls:'w2 h2', cap:'The trees are the lungs of our ancestors', desc:'Ancient wood grain turned into typography. The type follows the flow of the grain instead of fighting it — a model for how the title could sit inside a texture rather than on top of one.'},
+  {f:'g5-ring-print.jpg', cls:'h2', cap:'Ink print of a tree ring — rings of a life', desc:'A cross-section printed by hand on cream stock. Every ring is a year of the grandfather’s seventy. This is the single strongest visual metaphor for inheritance in the whole set.'},
+  {f:'g2-ring-label.jpg', cls:'', cap:'Ring print used as a label mark', desc:'Proof that the ring motif survives at small scale and in one colour — essential for a spine, a thumbnail and any series identity that follows the book.'},
+  {f:'g4-print-block.jpg', cls:'', cap:'Carved print block — the mark that repeats', desc:'A cut block: one carving, endless impressions. The exact shape of a legacy — one life carved, printed into the generations that follow.'},
+  {f:'g3-roots.jpg', cls:'h2', cap:'Root system holding the ground', desc:'The part of the tree nobody photographs. The long obedience made visible — the wilderness years, underground, unwatched, load-bearing.'},
+  {f:'g6-ring-gold.jpg', cls:'w2', cap:'A gold line running through dark grain', desc:'The gold traces one path through decades of growth — the promise moving through the family line, visible only when you look closely at the wood.'}
+ ],
+ palette:[['#f1ebe0','Bone'],['#d9cfb8','Oat paper'],['#a8ab97','Lichen'],['#c08a3e','Cut ochre'],['#7d6144','Heartwood'],['#3a3128','Dark bark'],['#1c1916','Ink black']],
+ paletteNote:'Bone and oat carry the paper; lichen green comes off the old wood and stops the set going flat brown; cut ochre is the freshly exposed heartwood and would be the only warm accent on the cover.',
+ type:{
+   display:'Spectral', displayCss:"'Spectral',serif", displayWeight:500, displayCase:'none', displayTrack:'0',
+   text:'Inter', textCss:"'Inter',sans-serif",
+   note:'Spectral was drawn for long-form reading on paper, and it holds ink the way letterpress does — slightly sturdy, never precious. Set in small caps for the subtitle it takes on the feel of an old title page. Inter underneath keeps the back cover and spine plain and legible.',
+   spec:'Spectral 500 for the title · Spectral italic for the subtitle · Inter 300 for everything else'
+ },
+ renders:['r-grain.jpg'],
+ renderNote:'The grain direction at cover scale — bone paper, a single thread climbing to a star, and the type given room to breathe.'
+},
+{
+ id:'dusk', num:'Direction 02', name:'The Land at Dusk',
+ tag:'The walk, the road, the homestead — last light on high ground',
+ rationale:[
+  "This is the book at ground level. A man and a child walking up a hill together. A dirt road pulling through a village toward higher country. A Bible and spectacles left on a desk beneath a hanging jacket, the room still warm from someone who has just stepped out. The land is specific — Eastern Cape specific — and so is the hour: the end of the day, when the light goes long and gold and the walk is not finished.",
+  "It is the warmest and most human of the four, and the easiest for a reader to step inside. Dusk does the emotional work that a sunrise would cheapen: this is a promise held across decades, not a fresh start. The palette runs earth brown, dry grass, worn gold and deep shadow. It carries the memoir and the teaching at once — a hill you can see, and a hill still to climb."
+ ],
+ imgs:[
+  {f:'d1-father-child.jpg', cls:'w2 h2', cap:'The exchange begins early — walking the hill together', desc:'Two figures, one small, climbing the same slope. The relay in a single frame: the hill a father only saw becomes the hill a son was formed to climb.'},
+  {f:'d4-village-road.jpg', cls:'h2', cap:'The road home through the village', desc:'A wet dirt road pulling through a hillside settlement under weather. Rooted and unmistakably Eastern Cape — grounded, specific, never placeless.'},
+  {f:'d3-bible-desk.jpg', cls:'', cap:'What he left on the desk', desc:'The Bible, the spectacles, the jacket on its hook. Seventy years of ministry told entirely through what was set down and never picked up again.'},
+  {f:'d2-aerial-road.jpg', cls:'', cap:'One line of light — the road seen from above', desc:'From altitude the road becomes a single lit thread across dark country. The same line that appears as gold thread and gold seam in the other directions.'},
+  {f:'d6-stoep.jpg', cls:'h2', cap:'The empty chair, the open door', desc:'A chair facing the veld at last light. Where an old man sat and waited — the seat of aged hope, patient and unbroken.'},
+  {f:'d7-hillside-path.jpg', cls:'', cap:'Up, always up', desc:'A path climbing into cloud. Let us go up closes every chapter in the book; this is that sentence as a photograph.'},
+  {f:'d5-baton-wheat.jpg', cls:'', cap:'The baton itself — carved, kept, passed on', desc:'A worn wooden baton and wheat on red soil. The relay object made literal, and the harvest it was carried for.'}
+ ],
+ palette:[['#e4dccb','Dust light'],['#9aa7ad','Rain sky'],['#c9a86a','Low sun'],['#a9603c','Terracotta'],['#6b5a3e','Dry grass'],['#3d2f21','Earth brown'],['#141110','Nightfall']],
+ paletteNote:'The blue-grey of weather sitting against low-sun gold is what keeps this direction from turning sentimental — terracotta and dry grass come straight off the road and the rooftops.',
+ type:{
+   display:'Cormorant Garamond', displayCss:"'Cormorant Garamond',serif", displayWeight:400, displayCase:'none', displayTrack:'.01em',
+   text:'Jost', textCss:"'Jost',sans-serif",
+   note:'Cormorant is high-contrast and a little fragile at large sizes, which is exactly right against a photograph — it lets the landscape carry the weight and never competes with it. Jost, a geometric sans with a warm cast, handles the author name and the back cover without turning corporate.',
+   spec:'Cormorant Garamond 400 for the title · italic for the subtitle · Jost 300, widely tracked, for the author'
+ },
+ renders:['r-dusk-a.jpg','r-dusk-b.jpg','r-dusk-c.jpg'],
+ renderNote:'Three passes on the land — the generations held inside one silhouette, the escarpment at last light, and the conversation between an older man and a younger one.'
+},
+{
+ id:'fire', num:'Direction 03', name:'Nec Tamen Consumebatur',
+ tag:'The bush that burned and was not consumed — fire, seam and molten line',
+ rationale:[
+  "The old Presbyterian emblem is carved on Reverend Dekeda’s granite memorial: a bush on fire, unburnt. This direction builds the entire cover language from it. Near-black fields with a single luminous element — a bush alight in a red rock chamber, a gold seam splitting dark stone, roots glowing molten beneath a tree. Fire that gives light without destroying what carries it.",
+  "It is the boldest thumbnail of the four and the least like anything else on the Christian non-fiction shelf, which serves the brief’s closing line directly. It also makes God the main character before landscape or family do, and it carries weight the way a granite memorial carries weight. Handled carelessly it could tip toward fantasy — the discipline is restraint: one light source, everything else held in the dark."
+ ],
+ imgs:[
+  {f:'f1-burning-bush.jpg', cls:'w2 h2', cap:'The bush alight in the rock chamber', desc:'Fire burning inside red rock, throwing light on the walls but consuming nothing. The emblem itself, rendered as landscape rather than as a logo.'},
+  {f:'f4-stone-seam.jpg', cls:'h2', cap:'Light through the split stone', desc:'A gold seam opening in dark stone with light behind it. Reverence and rupture at once — the impossible ground giving way.'},
+  {f:'f3-become-roots.jpg', cls:'h2', cap:'Molten roots beneath the tree', desc:'The fire is underground, in the root system. What formed the person before the territory was ever given — the hidden years, burning.'},
+  {f:'f5-figure-fire.jpg', cls:'', cap:'A figure before the light', desc:'One person, one fire, everything else dark. Scale and reverence: the human is small, the light is not.'},
+  {f:'f2-rocks-break.jpg', cls:'', cap:'Stone giving way', desc:'Fragments lifting off a cracked surface. Giant-occupied ground beginning to move — the hardest hill in Canaan, taken.'},
+  {f:'f6-molten.jpg', cls:'w2', cap:'Blind emboss on clay-red stock', desc:'Material reference. Deep emboss, no ink — the title felt before it is read, the way carved granite is read with the hand.'}
+ ],
+ palette:[['#eee9e2','Ash white'],['#aebac6','Cold smoke'],['#e8b784','Firelight'],['#d2622c','Ember'],['#8c2f22','Oxblood'],['#4a3a34','Charred umber'],['#100c0b','Charcoal']],
+ paletteNote:'Cold smoke blue is the one colour doing the most work here — it is what makes the ember read as heat rather than as decoration. Oxblood sits between the two and keeps the whole thing reverent.',
+ type:{
+   display:'Playfair Display', displayCss:"'Playfair Display',serif", displayWeight:500, displayCase:'uppercase', displayTrack:'.03em',
+   text:'Inter', textCss:"'Inter',sans-serif",
+   note:'Playfair has the thick-thin contrast of engraved lettering, which is what carved granite actually looks like when light rakes across it. Set in caps and letterspaced, it reads as memorial rather than as fashion — and it holds up when reversed out of near-black, where lighter serifs disappear.',
+   spec:'Playfair Display 500, caps, tracked +30 for the title · italic for the subtitle · Inter 300 for the author'
+ },
+ renders:['r-fire.jpg'],
+ renderNote:'The fire direction inverted — split stone on pale ground, with the light coming up through the break as new growth.'
+},
+{
+ id:'line', num:'Direction 04', name:'The Line of Names',
+ tag:'Contour, thread and stroke — the graphic language of a lineage',
+ rationale:[
+  "Themba, then Mandla, then Lwazi, then the children. Hope, power, knowledge, and the Word that stands forever. This direction takes the line as its entire vocabulary: contour lines mapping high ground, a fingerprint whose ridges become hills, gold threads braiding four strands into one, a row of ink strokes with a single gilded mark among them.",
+  "It is the most graphic and the most modern of the four, and the strongest as a phone-screen thumbnail — line work survives scaling where photographs blur. It is also the most flexible: the same marks extend cleanly across a spine, a series identity and social crops. Cream and midnight with gold as the only accent keeps it reverent rather than corporate. The risk is coolness — it must not lose the warmth of the family it is describing."
+ ],
+ imgs:[
+  {f:'l4-fingerprint-hills.jpg', cls:'w2 h2', cap:'The hill country carried like a fingerprint', desc:'Ridges of a fingerprint read as contour lines of high ground. The territory is not out there — it is stamped into the person. The clearest single idea in the whole set.'},
+  {f:'l5-gold-threads.jpg', cls:'h2', cap:'Four strands becoming one line', desc:'Gold threads on deep blue braiding together and continuing upward. Four generations, one unbroken promise, drawn without a single word.'},
+  {f:'l6-strokes.jpg', cls:'h2', cap:'A row of marks, one of them gold', desc:'Ink strokes on paper with one gilded among them — a village history overlooked by men, singled out by heaven.'},
+  {f:'l3-contour-poster.jpg', cls:'', cap:'Contour lines mapping a summit', desc:'Editorial reference. Restrained line work over muted landscape — proof that a mountain can be shown without a single mountain photograph.'},
+  {f:'l1-overheard.jpg', cls:'', cap:'Typographic warmth, generous space', desc:'Reference for register: serif and sans together, unhurried, literary rather than self-help. Classic rather than trendy.'},
+  {f:'l2-word-fitly.jpg', cls:'w2', cap:'Shelf reference — the neighbours', desc:'What serious Christian non-fiction looks like on the same table. Useful as a boundary: this is the shelf, and the cover should stand a little apart from it.'}
+ ],
+ palette:[['#f2ecdd','Warm cream'],['#cdd3d6','Pale slate'],['#c2a86f','Brass'],['#8e7a4f','Antique gold'],['#4a5a52','Forest'],['#2b3a4a','Deep blue'],['#1a1a22','Midnight']],
+ paletteNote:'Two golds rather than one — brass for foil, antique for print — plus a forest green pulled from the render trio. The blue and green give the direction somewhere to go as a series without ever leaving the same family.',
+ type:{
+   display:'Archivo', displayCss:"'Archivo',sans-serif", displayWeight:600, displayCase:'uppercase', displayTrack:'.06em',
+   text:'Cormorant Garamond', textCss:"'Cormorant Garamond',serif",
+   note:'The one direction that leads with a sans. Archivo is a grotesque with squared terminals that sits naturally alongside line work and survives at thumbnail size where a fine serif would break up. Cormorant italic underneath supplies the warmth the geometry would otherwise lack — the family inside the diagram.',
+   spec:'Archivo 600, caps, tracked +60 for the title · Cormorant Garamond italic for the subtitle · Archivo 300 for the author'
+ },
+ renders:['r-line-a.jpg','r-line-b.jpg'],
+ renderNote:'Two passes on the line — the four names knotted along a single cord beside the title block, and the thread-to-star device tested across cream, forest and midnight.'
+}
+];
+
+var TONES = {"g1-trees-lungs.jpg":["#aeab9f","#6d756b","#424031","#cdc5b9"],"g2-ring-label.jpg":["#6f6f6f","#dddddd","#949494","#414141"],"g3-roots.jpg":["#2a221f","#5f4534","#8b6c54","#e2e3e8"],"g4-print-block.jpg":["#f3e9e7","#a09b99","#6a6767","#f8eeec"],"g5-ring-print.jpg":["#eee7df","#b9b1a6","#90887d","#575046"],"g6-ring-gold.jpg":["#27211e","#181617","#282a2d","#3c322b"],"d1-father-child.jpg":["#524130","#907b5b","#e8e7e3","#d3d2ce"],"d2-aerial-road.jpg":["#32343a","#cdc9b8","#595e62","#8f9592"],"d3-bible-desk.jpg":["#29221e","#493627","#7a5b41","#cdb599"],"d4-village-road.jpg":["#9ea3a4","#362c1b","#b8bcbd","#6a5e4d"],"d5-baton-wheat.jpg":["#090c11","#10151b","#3f2213","#583725"],"d6-stoep.jpg":["#0d0602","#321e0c","#664524","#caa372"],"d7-hillside-path.jpg":["#cccecb","#2a2212","#6c5932","#92a2ae"],"f1-burning-bush.jpg":["#130303","#5e1b17","#f39f76","#b85634"],"f2-rocks-break.jpg":["#dde6f0","#bac4d2","#33343a","#6c6e77"],"f3-become-roots.jpg":["#9f4f33","#dcbfa2","#ba6d47","#6f3429"],"f4-stone-seam.jpg":["#060a0f","#152633","#2c4450","#5d6866"],"f5-figure-fire.jpg":["#f7ecdb","#332116","#9a5c1c","#978d82"],"f6-molten.jpg":["#825942","#5a3a28","#0f0b06","#b38160"],"l1-overheard.jpg":["#d1d1d6","#dee1e8","#b5a39d","#7f5e4e"],"l2-word-fitly.jpg":["#ccb19a","#302119","#6c4730","#a87d5c"],"l3-contour-poster.jpg":["#848b7b","#989d8e","#6d7664","#acafa1"],"l4-fingerprint-hills.jpg":["#f4e8ce","#707476","#3f4a56","#aaa49a"],"l5-gold-threads.jpg":["#161b28","#1f2432","#272c3e","#363333"],"l6-strokes.jpg":["#ddd3bf","#cabca2","#b3a286","#867b66"],"r-grain.jpg":["#f4ede2","#ebe3d6","#c8c6b9","#89907f"],"r-dusk-a.jpg":["#fbf2e0","#222322","#675a49","#beac8f"],"r-dusk-b.jpg":["#1a1a1a","#403b34","#746d63","#d7ba8c"],"r-dusk-c.jpg":["#efe0d1","#d6bca7","#b08f76","#6d4f38"],"r-fire.jpg":["#d8ccba","#b1a593","#3e3931","#817463"],"r-line-a.jpg":["#eae2d4","#373634","#787269","#d1c7b6"],"r-line-b.jpg":["#132025","#ddd4c6","#242e34","#3d484a"]};
+
+var RENDER_DESC = {
+ 'r-grain.jpg':'Concept render — bone-white stock with a single gold thread rising to a star, and a small range of hills set beneath the title. The quietest option on the table, and the one that would feel most at home in a reader’s hands at a funeral.',
+ 'r-dusk-a.jpg':'Concept render — four generations held inside one silhouette: the walk up the hill, the old man and the boy, the burning bush at the foot of the path. The whole book in a single head.',
+ 'r-dusk-b.jpg':'Concept render — the escarpment at last light, type held in the sky above it. The most straightforwardly beautiful of the set, and the most conventional.',
+ 'r-dusk-c.jpg':'Concept render — two men seated across a small table, one older, one younger. The inheritance as a conversation rather than a landscape.',
+ 'r-fire.jpg':'Concept render — the fire direction inverted onto pale stone. The rock is split and new growth comes up lit through the break: not consumed, but opened.',
+ 'r-line-a.jpg':'Concept render — Themba, Mandla, Lwazi and the children knotted along a single cord running the height of the cover, with the title held in a dark block beside it.',
+ 'r-line-b.jpg':'Concept render — the thread-to-star device tested across three grounds: cream, forest green and midnight. Proof the direction carries a series, not just one book.'
+};
+
+/* ---------- generative artifacts ---------- */
+var art = {c:null,x:null,w:0,h:0,raf:0,t:0,mode:null,items:[],reduced:false};
+(function initArt(){
+  art.c = document.getElementById('art');
+  if(!art.c || !art.c.getContext) return;
+  art.x = art.c.getContext('2d');
+  try{ art.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  sizeArt();
+  window.addEventListener('resize', function(){ sizeArt(); if(art.mode) seedArt(art.mode); });
+})();
+function sizeArt(){
+  if(!art.c) return;
+  var d = window.devicePixelRatio || 1;
+  art.w = window.innerWidth; art.h = window.innerHeight;
+  art.c.width = art.w*d; art.c.height = art.h*d;
+  art.x.setTransform(d,0,0,d,0,0);
+}
+function hexRgb(h){
+  h = h.replace('#','');
+  if(h.length===3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];
+}
+function rgba(hex,a){ var c=hexRgb(hex); return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'; }
+
+function seedArt(mode){
+  art.mode = mode; art.items = []; art.t = 0;
+  var i;
+  if(mode==='grain'){
+    // concentric rings, organically wobbled — a cross-section behind the page
+    for(i=0;i<46;i++){
+      art.items.push({r:26+i*23, wob:0.06+Math.random()*0.16, ph:Math.random()*Math.PI*2,
+                      sp:0.00016+Math.random()*0.00032, wid:i%7===0?1.5:0.7});
+    }
+  } else if(mode==='fire'){
+    for(i=0;i<64;i++) art.items.push(newEmber(true));
+  } else if(mode==='line'){
+    for(i=0;i<9;i++){
+      art.items.push({y:0.1+i*0.1, amp:16+Math.random()*44, len:0.0035+Math.random()*0.004,
+                      sp:0.00022+Math.random()*0.0004, ph:Math.random()*Math.PI*2, w:i===4?1.4:0.6});
+    }
+  } else if(mode==='dusk'){
+    for(i=0;i<38;i++){
+      art.items.push({x:Math.random(), y:Math.random(), r:0.6+Math.random()*2.1,
+                      sp:0.00004+Math.random()*0.00011, ph:Math.random()*Math.PI*2});
+    }
+  }
+}
+function newEmber(anywhere){
+  return {x:Math.random(), y:anywhere?Math.random():1.06+Math.random()*0.12,
+          r:0.7+Math.random()*2.3, sp:0.00010+Math.random()*0.00030,
+          drift:(Math.random()-0.5)*0.00022, ph:Math.random()*Math.PI*2,
+          flick:0.5+Math.random()*1.7, hot:Math.random()};
+}
+function drawArt(){
+  if(!art.x || !art.mode){ return; }
+  var x=art.x, w=art.w, h=art.h, i, it;
+  var accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#a8853c';
+  x.clearRect(0,0,w,h);
+  art.t += art.reduced ? 0 : 16;
+
+  if(art.mode==='grain'){
+    var cx=w*0.80, cy=h*0.44;
+    for(i=0;i<art.items.length;i++){
+      it=art.items[i];
+      x.beginPath();
+      for(var a=0;a<=Math.PI*2+0.02;a+=0.09){
+        var wob = 1 + it.wob*Math.sin(a*3 + it.ph + art.t*it.sp) * 0.34
+                    + it.wob*Math.sin(a*5.3 - it.ph*1.7) * 0.2;
+        var rr = it.r*wob;
+        var px = cx + Math.cos(a)*rr*1.06, py = cy + Math.sin(a)*rr*0.94;
+        if(a===0) x.moveTo(px,py); else x.lineTo(px,py);
+      }
+      x.closePath();
+      x.strokeStyle = rgba(accent, it.wid>1 ? 0.11 : 0.055);
+      x.lineWidth = it.wid; x.stroke();
+    }
+  }
+
+  else if(art.mode==='fire'){
+    for(i=0;i<art.items.length;i++){
+      it=art.items[i];
+      if(!art.reduced){
+        it.y -= it.sp*16; it.x += it.drift*16 + Math.sin(art.t*0.0006 + it.ph)*0.00028;
+      }
+      if(it.y < -0.06){ art.items[i] = newEmber(false); continue; }
+      var fl = 0.5 + 0.5*Math.sin(art.t*0.0022*it.flick + it.ph);
+      var life = it.y > 0.9 ? (1.06-it.y)/0.16 : 1;
+      var alpha = (0.16 + fl*0.5) * Math.min(1,life) * (0.4 + it.hot*0.6);
+      var col = it.hot > 0.62 ? '#e8b784' : (it.hot > 0.3 ? '#d2622c' : '#8c2f22');
+      var px = it.x*w, py = it.y*h, rr = it.r*(0.75+fl*0.5);
+      var g = x.createRadialGradient(px,py,0,px,py,rr*7);
+      g.addColorStop(0, rgba(col, alpha));
+      g.addColorStop(0.35, rgba(col, alpha*0.28));
+      g.addColorStop(1, rgba(col, 0));
+      x.fillStyle=g; x.beginPath(); x.arc(px,py,rr*7,0,Math.PI*2); x.fill();
+      x.fillStyle = rgba('#f6d9b0', alpha*0.85);
+      x.beginPath(); x.arc(px,py,rr*0.5,0,Math.PI*2); x.fill();
+    }
+  }
+
+  else if(art.mode==='line'){
+    for(i=0;i<art.items.length;i++){
+      it=art.items[i];
+      x.beginPath();
+      for(var px2=-20; px2<=w+20; px2+=8){
+        var y = it.y*h
+              + Math.sin(px2*it.len + art.t*it.sp + it.ph) * it.amp
+              + Math.sin(px2*it.len*2.3 - art.t*it.sp*0.6 + it.ph*2) * it.amp*0.32;
+        if(px2===-20) x.moveTo(px2,y); else x.lineTo(px2,y);
+      }
+      x.strokeStyle = rgba(accent, it.w>1 ? 0.20 : 0.085);
+      x.lineWidth = it.w; x.stroke();
+    }
+  }
+
+  else if(art.mode==='dusk'){
+    for(i=0;i<art.items.length;i++){
+      it=art.items[i];
+      if(!art.reduced){ it.y -= it.sp*16; it.x += Math.sin(art.t*0.00035 + it.ph)*0.00016; }
+      if(it.y < -0.04) { it.y = 1.04; it.x = Math.random(); }
+      var al = 0.10 + 0.10*Math.sin(art.t*0.0009 + it.ph);
+      x.fillStyle = rgba('#c9a86a', Math.max(0.03, al));
+      x.beginPath(); x.arc(it.x*w, it.y*h, it.r, 0, Math.PI*2); x.fill();
+    }
+  }
+
+  art.raf = requestAnimationFrame(drawArt);
+}
+function startArt(mode){
+  if(!art.x) return;
+  cancelAnimationFrame(art.raf);
+  seedArt(mode);
+  art.c.classList.add('on');
+  drawArt();
+}
+function stopArt(){
+  if(!art.x) return;
+  cancelAnimationFrame(art.raf);
+  art.mode=null; art.c.classList.remove('on');
+  art.x.clearRect(0,0,art.w,art.h);
+}
+
+/* ---------- state ---------- */
+var KEY='fthc-notes-v1';
+var state = load();
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {stars:{},notes:{}}; }catch(e){ return {stars:{},notes:{}}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+var current = 0, lbList = [], lbIdx = 0;
+
+/* ---------- landing ---------- */
+function buildCards(){
+  var html='';
+  for(var i=0;i<THEMES.length;i++){
+    var t=THEMES[i], sw='', im='';
+    for(var k=0;k<3;k++){ im += '<img src="'+A+t.imgs[k].f+'" alt="'+t.imgs[k].cap+'" loading="lazy">'; }
+    for(var p=0;p<t.palette.length;p++){ sw += '<i style="background:'+t.palette[p][0]+'"></i>'; }
+    html += '<div class="card reveal" onclick="openTheme('+i+')">'
+      + '<div class="card-imgs">'+im+'</div>'
+      + '<div class="card-body"><div class="card-num">'+t.num+'</div>'
+      + '<h3>'+t.name+'</h3><div class="tag">'+t.tag+'</div>'
+      + '<div class="card-sw">'+sw+'</div>'
+      + '<div class="card-type">'+t.type.display+' &nbsp;/&nbsp; '+t.type.text+'</div>'
+      + '<div class="card-foot"><span class="card-cta">Enter this direction &rarr;</span>'
+      + '<span class="card-meta">'+t.imgs.length+' images &middot; '+t.renders.length+' cover'+(t.renders.length>1?'s':'')+'</span></div>'
+      + '</div></div>';
+  }
+  document.getElementById('cards').innerHTML = html;
+  observeReveals();
+}
+
+/* ---------- theme view ---------- */
+function openTheme(i){
+  current = i;
+  var t = THEMES[i];
+  applySkin(SKINS[t.id]);
+  startArt(t.id);
+  document.getElementById('intro').style.display='none';
+  document.getElementById('home').style.display='none';
+  var v=document.getElementById('themeView');
+  v.style.display='block';
+  v.classList.remove('fade'); void v.offsetWidth; v.classList.add('fade');
+
+  document.getElementById('tNum').textContent = t.num;
+  document.getElementById('tName').textContent = t.name;
+  document.getElementById('tTag').textContent = t.tag;
+
+  var rat=''; for(var r=0;r<t.rationale.length;r++){ rat += '<p>'+t.rationale[r]+'</p>'; }
+  document.getElementById('tRationale').innerHTML = rat;
+
+  var g='';
+  for(var k=0;k<t.imgs.length;k++){
+    var im=t.imgs[k], on = state.stars[im.f] ? ' on' : '';
+    g += '<figure class="'+im.cls+'" onclick="openLb(\'theme\','+k+')">'
+       + '<img src="'+A+im.f+'" alt="'+im.cap+'" loading="lazy">'
+       + '<figcaption>'+im.cap+'</figcaption>'
+       + '<button class="star'+on+'" data-f="'+im.f+'" onclick="event.stopPropagation();toggleStar(\''+im.f+'\',this)" title="Star this image">&#9733;</button>'
+       + '</figure>';
+  }
+  document.getElementById('tGrid').innerHTML = g;
+
+  var pal='';
+  for(var p=0;p<t.palette.length;p++){
+    pal += '<div class="swatch" style="background:'+t.palette[p][0]+'"><span>'+t.palette[p][1]+'<br>'+t.palette[p][0].toUpperCase()+'</span></div>';
+  }
+  document.getElementById('tPalette').innerHTML = pal;
+  document.getElementById('tPaletteNote').textContent = t.paletteNote || '';
+
+  document.getElementById('tSpec').innerHTML = buildSpec(t);
+
+  document.getElementById('tRenderNote').textContent = t.renderNote;
+  var rd='';
+  for(var q=0;q<t.renders.length;q++){
+    rd += '<figure onclick="openLb(\'render\','+q+')"><img src="'+A+t.renders[q]+'" alt="Concept render" loading="lazy"></figure>';
+  }
+  document.getElementById('tRenders').innerHTML = rd;
+
+  document.getElementById('fbTitle').textContent = 'Notes on ' + t.name;
+  document.getElementById('fbText').value = state.notes[t.id] || '';
+  updateCount();
+
+  var pi=(i-1+THEMES.length)%THEMES.length, ni=(i+1)%THEMES.length;
+  var pb=document.getElementById('prevBtn'), nb=document.getElementById('nextBtn');
+  pb.textContent='← '+THEMES[pi].name; pb.onclick=function(){openTheme(pi);};
+  nb.textContent=THEMES[ni].name+' →'; nb.onclick=function(){openTheme(ni);};
+
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  applySkin(HOME_SKIN);
+  stopArt();
+  document.getElementById('themeView').style.display='none';
+  document.getElementById('intro').style.display='flex';
+  var h=document.getElementById('home');
+  h.style.display='block';
+  window.scrollTo(0,0);
+}
+
+/* ---------- type specimen ---------- */
+function buildSpec(t){
+  var ty=t.type;
+  var titleStyle = 'font-family:'+ty.displayCss+';font-weight:'+ty.displayWeight
+    +';text-transform:'+ty.displayCase+';letter-spacing:'+ty.displayTrack
+    +';font-size:clamp(32px,5.6vw,58px)';
+  var h='';
+  h += '<div class="spec-faces">'
+     + '<div class="spec-face"><div class="role">Display</div><div class="fname" style="font-family:'+ty.displayCss+';font-weight:'+ty.displayWeight+'">'+ty.display+'</div></div>'
+     + '<div class="spec-face"><div class="role">Text</div><div class="fname" style="font-family:'+ty.textCss+'">'+ty.text+'</div></div>'
+     + '</div>';
+  h += '<div class="spec-title">'
+     + '<div class="t" style="'+titleStyle+'">Formed to Take<br>the Hill Country</div>'
+     + '<div class="s" style="font-family:'+ty.displayCss+'">Called to the Impossible</div>'
+     + '<div class="a" style="font-family:'+ty.textCss+'">Lwazi Loyiso Qhama Dekeda</div>'
+     + '</div>';
+  h += '<div class="spec-scale">'
+     + '<div style="font-family:'+ty.displayCss+';font-weight:'+ty.displayWeight+';font-size:42px">Aa</div>'
+     + '<div style="font-family:'+ty.displayCss+';font-style:italic;font-size:30px">Aa</div>'
+     + '<div style="font-family:'+ty.textCss+';font-size:24px">Aa</div>'
+     + '<div style="font-family:'+ty.textCss+';font-size:13px;letter-spacing:.2em;text-transform:uppercase">Give me this hill country</div>'
+     + '</div>';
+  h += '<p class="spec-note">'+ty.note+'</p>';
+  h += '<div class="spec-usage">'+ty.spec+'</div>';
+  return h;
+}
+
+/* ---------- stars & notes ---------- */
+function toggleStar(f, el){
+  if(state.stars[f]) delete state.stars[f]; else state.stars[f]=true;
+  save();
+  if(el) el.classList.toggle('on', !!state.stars[f]);
+  syncStars(); updateCount();
+}
+function syncStars(){
+  var btns=document.querySelectorAll('.star');
+  for(var i=0;i<btns.length;i++){
+    btns[i].classList.toggle('on', !!state.stars[btns[i].getAttribute('data-f')]);
+  }
+  var lbBtn=document.getElementById('lbStar');
+  if(lbList.length && lbBtn){
+    var on = !!state.stars[lbList[lbIdx].f];
+    lbBtn.classList.toggle('on', on);
+    lbBtn.innerHTML = on ? '★ Starred' : '★ Star';
+  }
+}
+function saveNote(){
+  state.notes[THEMES[current].id] = document.getElementById('fbText').value;
+  save(); updateCount();
+}
+function updateCount(){
+  var t=THEMES[current], n=0;
+  for(var i=0;i<t.imgs.length;i++){ if(state.stars[t.imgs[i].f]) n++; }
+  for(var r=0;r<t.renders.length;r++){ if(state.stars[t.renders[r]]) n++; }
+  var total=0; for(var k in state.stars){ if(state.stars.hasOwnProperty(k)) total++; }
+  document.getElementById('fbCount').textContent = n+' starred here · '+total+' across all directions';
+}
+
+/* ---------- lightbox ---------- */
+function openLb(kind,k){
+  var t=THEMES[current];
+  lbList=[];
+  if(kind==='theme'){
+    for(var i=0;i<t.imgs.length;i++){ lbList.push({f:t.imgs[i].f,title:t.imgs[i].cap,desc:t.imgs[i].desc}); }
+  } else {
+    for(var j=0;j<t.renders.length;j++){ lbList.push({f:t.renders[j],title:'Concept render — '+t.name,desc:RENDER_DESC[t.renders[j]]||''}); }
+  }
+  lbIdx=k; renderLb();
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function renderLb(){
+  var it=lbList[lbIdx];
+  document.getElementById('lbImg').src=A+it.f;
+  document.getElementById('lbTitle').textContent=it.title;
+  document.getElementById('lbDesc').textContent=it.desc;
+  var tones=TONES[it.f]||[], h='';
+  for(var i=0;i<tones.length;i++){
+    h += '<div class="tone"><i style="background:'+tones[i]+'"></i><code>'+tones[i].toUpperCase()+'</code></div>';
+  }
+  document.getElementById('lbTones').innerHTML=h;
+  syncStars();
+}
+function stepLb(d){ lbIdx=(lbIdx+d+lbList.length)%lbList.length; renderLb(); }
+function toggleStarFromLb(){ toggleStar(lbList[lbIdx].f); }
+function closeLb(){ document.getElementById('lb').classList.remove('open'); document.body.style.overflow=''; }
+
+/* ---------- summary ---------- */
+function buildSummary(){
+  var out='NOTES ON THE COVER DIRECTIONS\nFormed to Take the Hill Country — Lwazi Loyiso Qhama Dekeda\n';
+  out += '——————————————————————————\n\n';
+  var any=false;
+  for(var i=0;i<THEMES.length;i++){
+    var t=THEMES[i], starred=[], note=(state.notes[t.id]||'').trim();
+    for(var k=0;k<t.imgs.length;k++){ if(state.stars[t.imgs[k].f]) starred.push(t.imgs[k].cap); }
+    for(var r=0;r<t.renders.length;r++){ if(state.stars[t.renders[r]]) starred.push('Cover render: '+t.renders[r].replace('r-','').replace('.jpg','')); }
+    if(!starred.length && !note) continue;
+    any=true;
+    out += t.num.toUpperCase()+' — '+t.name.toUpperCase()+'\n';
+    if(starred.length){
+      out += 'Starred:\n';
+      for(var s=0;s<starred.length;s++){ out += '  • '+starred[s]+'\n'; }
+    }
+    if(note){ out += 'Notes:\n  '+note.replace(/\n/g,'\n  ')+'\n'; }
+    out += '\n';
+  }
+  if(!any) out += 'No images starred and no notes written yet.\n\nStar the images that land and write a line or two under each direction, then come back here.\n';
+  else out += 'Sent from the cover directions page — Nino Sekeleni, July 2026\n';
+  return out;
+}
+function openSummary(){
+  document.getElementById('sumText').textContent=buildSummary();
+  document.getElementById('sum').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeSummary(){ document.getElementById('sum').classList.remove('open'); document.body.style.overflow=''; }
+function copySummary(){
+  var txt=document.getElementById('sumText').textContent, btn=document.getElementById('copyBtn');
+  function done(){ btn.textContent='Copied'; setTimeout(function(){btn.textContent='Copy to clipboard';},1900); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, fallback);
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ btn.textContent='Select and copy manually'; }
+    document.body.removeChild(ta);
+  }
+}
+function clearNotes(){
+  if(!confirm('Clear all stars and notes on this device?')) return;
+  state={stars:{},notes:{}}; save();
+  document.getElementById('fbText').value='';
+  syncStars(); updateCount();
+  document.getElementById('sumText').textContent=buildSummary();
+}
+
+/* ---------- reveals ---------- */
+function observeReveals(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    for(var i=0;i<els.length;i++) els[i].classList.add('in');
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.14});
+  for(var j=0;j<els.length;j++) io.observe(els[j]);
+}
+
+/* ---------- events ---------- */
+document.getElementById('lb').addEventListener('click',function(e){ if(e.target.id==='lb') closeLb(); });
+document.getElementById('sum').addEventListener('click',function(e){ if(e.target.id==='sum') closeSummary(); });
+document.addEventListener('keydown',function(e){
+  if(document.getElementById('sum').classList.contains('open')){ if(e.key==='Escape') closeSummary(); return; }
+  if(!document.getElementById('lb').classList.contains('open')) return;
+  if(e.key==='Escape') closeLb();
+  if(e.key==='ArrowRight') stepLb(1);
+  if(e.key==='ArrowLeft') stepLb(-1);
+});
+
+applySkin(HOME_SKIN);
+buildCards();
+</script>
+</body>
+</html>
